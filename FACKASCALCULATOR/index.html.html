@@ -1,0 +1,241 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radiohead Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .calculator {
+      background: #222;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #0f0f0f;
+      width: 300px;
+    }
+
+    #display {
+      background: #000;
+      color: #0f0;
+      font-size: 24px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: right;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 15px;
+      font-size: 18px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+
+    .video-container {
+      display: none;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 640px;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+
+  <a href="Solve.html"><h1>Take the Arithmetic Quiz</h1></a>
+  <h1>AND USE THIS CALCULATOR</h1>
+
+  <div class="calculator">
+  <div class="brand" style="text-align:center; font-weight:bold; font-family:'Courier New', monospace; font-size: 1.2em; color:#ff69b4; text-shadow: 1px 1px 2px #000; margin-bottom:10px;">
+    🤖 FuckAssCalculator
+  </div>
+
+  <div id="display">0</div>
+  <div class="buttons">
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('/')">÷</button>
+
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('*')">×</button>
+
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="append('-')">−</button>
+
+      <button onclick="append('0')">0</button>
+      <button onclick="append('.')">.</button>
+      <button onclick="calculate()">=</button>
+      <button onclick="append('+')">+</button>
+
+      <button onclick="clearDisplay()" style="grid-column: span 4; background: #aa0000;">C</button>
+    </div>
+</div>
+
+
+  <!-- Video Containers -->
+  <div class="video-container" id="creepContainer">
+    <video id="creepVideo" controls>
+      <source src="creep.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="noSurprisesContainer">
+    <video id="noSurprisesVideo" controls>
+      <source src="nosurprises.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="letDownContainer">
+    <video id="letDownVideo" controls>
+      <source src="letdown.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="huhContainer">
+    <video id="huhDownVideo" controls>
+      <source src="huh.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="arabcatContainer">
+    <video id="arabcatVideo" controls>
+      <source src="ARABCAT.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="hiContainer">
+    <video id="hiVideo" controls>
+      <source src="Hi.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="video-container" id="neberContainer">
+    <video id="neberVideo" controls>
+      <source src="neberganagivyuwap.MP4" type="video/mp4">
+    </video>
+  </div>
+
+  <script>
+    let display = document.getElementById("display");
+    let currentInput = "";
+
+    function append(value) {
+      if (display.innerText === "0") {
+        display.innerText = value;
+      } else {
+        display.innerText += value;
+      }
+      currentInput += value;
+    }
+
+    function clearDisplay() {
+      display.innerText = "0";
+      currentInput = "";
+      stopAllVideos();
+    }
+
+    function stopAllVideos() {
+      const containers = [
+        "creepContainer", "noSurprisesContainer", "letDownContainer", "huhContainer",
+        "arabcatContainer", "hiContainer", "neberContainer"
+      ];
+      const videos = [
+        "creepVideo", "noSurprisesVideo", "letDownVideo", "huhDownVideo",
+        "arabcatVideo", "hiVideo", "neberVideo"
+      ];
+
+      containers.forEach(id => {
+        document.getElementById(id).style.display = "none";
+      });
+
+      videos.forEach(id => {
+        const vid = document.getElementById(id);
+        vid.pause();
+        vid.currentTime = 0;
+      });
+    }
+
+    function calculate() {
+      let result;
+      try {
+        result = eval(currentInput);
+        stopAllVideos();
+
+        if (result == 9) {
+          document.getElementById("creepContainer").style.display = "block";
+          document.getElementById("creepVideo").play();
+          display.innerText = "🎧 CREEP";
+        } else if (result == 5) {
+          document.getElementById("noSurprisesContainer").style.display = "block";
+          document.getElementById("noSurprisesVideo").play();
+          display.innerText = "🔔 NO SURPRISES";
+        } else if (result == 4) {
+          document.getElementById("letDownContainer").style.display = "block";
+          document.getElementById("letDownVideo").play();
+          display.innerText = "💧 LET DOWN";
+        } else if (result == 11) {
+          document.getElementById("huhContainer").style.display = "block";
+          document.getElementById("huhDownVideo").play();
+          display.innerText = "🤔 HUH?";
+        } else if (result == 22) {
+          document.getElementById("arabcatContainer").style.display = "block";
+          document.getElementById("arabcatVideo").play();
+          display.innerText = "🐱 ARABCAT";
+        } else if (result == 21) {
+          document.getElementById("hiContainer").style.display = "block";
+          document.getElementById("hiVideo").play();
+          display.innerText = "👋 HI";
+        } else if (result == 15) {
+          document.getElementById("neberContainer").style.display = "block";
+          document.getElementById("neberVideo").play();
+          display.innerText = "🔥 NEVER GONNA GIVE YOU UP";
+        } else {
+          display.innerText = result;
+        }
+      } catch (e) {
+        display.innerText = "Error";
+      }
+
+      currentInput = "";
+    }
+  </script>
+
+</body>
+</html>
